@@ -59,8 +59,8 @@ shallower analysis can displace a deeper one. No machine learning is used.
 
 Since no annotated set for Pashto stemming existed, we built two. A development
 set of 2{,}912 word types and a held-out set of 500 types sampled from news text
-were each annotated independently by three native-speaker Pashto educators, who
-agreed on 96.88\% of stems ($\kappa = 0.969$). The held-out set was annotated
+were each annotated independently by three native speakers of Pashto, two of
+whom agreed on 96.88\% of stems ($\kappa = 0.969$). The held-out set was annotated
 with its reference column empty and was not consulted while the system was
 being developed. 499 of its 500 types fall within the stemming task and are the
 denominator below; the remaining one needs a different word and is reported
@@ -403,7 +403,7 @@ asserted.
 
 \subsection{The affix inventory}
 
-There are 107 rules in the inventory for suffix rules and 10 rules in the
+There are 108 rules in the inventory for suffix rules and 10 rules in the
 inventory for prefix rules. Each rule has an affix and the side to which it is
 attached; whether the affix is inflectional or derivational; a minimum
 surviving stem length; if known, the part of speech that the affix signals; its
@@ -450,7 +450,7 @@ Table~\ref{tab:inventory} groups the 118 rules by what they do. Derivation
 accounts for 82 of them against 36 inflectional rules, which is the opposite of
 what a stemmer for English would need and follows from where Pashto puts its
 productive morphology. The grouping also shows where the gated entries are
-concentrated: 17 of the 28 are noun-forming derivational suffixes, which is the
+concentrated: 18 of the 29 are noun-forming derivational suffixes, which is the
 area where lexicalization is commonest and where a rule is most likely to be
 documented in a grammar and still be unsafe to apply.
 
@@ -663,7 +663,7 @@ there $\kappa$ adds little to the raw figure; on the binary decision chance
 agreement is 0.503, and the $\kappa$ is doing real work. Both fall in the band
 Landis and Koch~\cite{landis1977} describe as almost perfect agreement.
 
-The disagreements are small in substance as well as in number. Of the 86 types
+The disagreements are small in substance as well as in number. Of the 85 types
 the two annotators stem differently, 84\% differ by one or two characters:
 \ps{مرست} against \ps{مرس}, \ps{خون} against \ps{خو}. They are disagreements
 about how deep to cut, not about which analysis applies. The adjudicated
@@ -962,8 +962,8 @@ $+$ verb dictionary & 79.61\% ($-$1.36) & 71.54\% ($-$1.00)\\
 \end{table}
 
 Removing the suffix inventory does most of the work and it comes down to 13.8
-points on held out text. The length rules range from 2 points on held out text,
-to close to 3 points on the development set.
+points on held out text. The length rules range from 2.2 points on held out text,
+to 1.8 points on the development set.
 
 Three rows are located to record decisions taken against the measured score,
 and we state these explicitly without simply accepting the one that scored
@@ -978,12 +978,12 @@ Pashto has no prefixes at all, which is not true; the attestation guard
 instance of \ps{قانون} but its opposite, and \ps{سر} is a free noun as
 frequent as a prefix.
 
-The corpus lexicon is worth 0.18 points on the development set and $-0.40$ on
+The corpus lexicon is worth 0.70 points on the development set and 0.00 on
 held-out text. Its role is now very limited as most cases are decided by the
 uniform strip and length rules before the scorer is called upon. We report this
 plainly: the system should not be described as lexicon-driven.
 
-Enabling the verb dictionary costs 1.36 points on the development set and 0.80
+Enabling the verb dictionary costs 1.36 points on the development set and 1.00
 on held-out text, for the reason
 given in Section~\ref{sec:scope}. Its proper contribution is to the lemma
 types, where it answers 51 of the 195 in the development set against 8 without
@@ -1132,7 +1132,7 @@ no bare \ps{روغتون}.
 
 The obvious solution was to run the pipe twice and we measured this and not
 assumed. A second pass does repair this class of split, but it costs 0.99
-points on the development set and 1.81 on held-out text, and it is worse on
+points on the development set and 1.80 on held-out text, and it is worse on
 every retrieval measure as well: MAP falls from 0.6854 to 0.6769, worse on 18
 of the 50 queries and better on 8. A second pass removes affixes that the first
 pass correctly left in place, and that loss outweighs the families it repairs.
@@ -1215,7 +1215,7 @@ R1 drop \ps{ې}            & 160 & 133 & 83.1\%\\
 $-$\ps{ۍ}                 & 144 & 129 & 89.6\%\\
 $-$\ps{و}                 & 132 & 109 & 82.6\%\\
 final trim                &  92 &  50 & 54.3\%\\
-$-$\ps{ونو}               &  58 &  54 & 93.1\%\\
+$-$\ps{ونو}               &  60 &  54 & 90.0\%\\
 $-$\ps{ه}                 &  47 &  30 & 63.8\%\\
 $-$\ps{ونه}               &  40 &  36 & 90.0\%\\
 R2 drop \ps{ې} at 3 letters&  39 &  21 & 53.8\%\\
@@ -1260,11 +1260,11 @@ can help; only a lexical resource can.
 
 \subsection{What limits the current accuracy}
 
-The 511 development-set errors divide into three kinds. 305 of them, 60\%, are
-over-strips, where the system removed more than the reference does; 167, 33\%,
-are under-strips, and 75 of those are words the system left untouched
+The 517 development-set errors divide into three kinds. 305 of them, 59\%, are
+over-strips, where the system removed more than the reference does; 173, 33\%,
+are under-strips, and 78 of those are words the system left untouched
 altogether; the remaining 39 are the same length as the reference but differ in
-which letters survive. The held-out set behaves the same way, 54\% and 41\%.
+which letters survive. The held-out set behaves the same way, 53\% and 42\%.
 Over-stripping is therefore the larger problem on both sets, which is what one
 would expect of a system whose scorer rewards removing affix material.
 
@@ -1272,10 +1272,10 @@ Table~\ref{tab:bygroup} locates the errors. Each type is assigned to the group
 of the rule that explains the reference's removal, under the same grouping as
 Table~\ref{tab:inventory}, so that the two tables can be read against each
 other. Accuracy is high wherever the reference removes an affix the inventory
-holds: 88.8\% on nominal inflection, 83.5\% on noun-forming derivation,
+holds: 88.8\% on nominal inflection, 78.5\% on noun-forming derivation,
 95.1\% on verbal inflection. The two weak rows are the ones that do not
 depend on the inventory being right. 108 types have a reference the inventory
-cannot explain at all, and we reach 29.6\% on those. The larger group is the
+cannot explain at all, and we reach 27.8\% on those. The larger group is the
 1{,}347 types the reference leaves whole, where we are right 78.4\% of the
 time: 291 words stripped that should not have been, the biggest single source
 of error in the system.
@@ -1291,10 +1291,10 @@ What the reference removes & Types & Accuracy\\
 \midrule
 Nominal inflection        & 1{,}116 & 88.8\%\\
 Verbal inflection         &    41 & 95.1\%\\
-Derivation: nouns         &    79 & 83.5\%\\
+Derivation: nouns         &    79 & 78.5\%\\
 Derivation: adjectives    &    26 & 84.6\%\\
 No affix, word left whole & 1{,}347 & 78.4\%\\
-Nothing in the inventory  &   108 & 29.6\%\\
+Nothing in the inventory  &   108 & 27.8\%\\
 \bottomrule
 \end{tabular}
 \end{table}

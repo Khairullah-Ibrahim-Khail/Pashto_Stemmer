@@ -208,7 +208,7 @@ st = PashtoStemmer(StemmerConfig(use_pos=True, max_passes=2))
 The defaults are the configuration every published figure was measured with.
 Two switches look like free accuracy on the development set and are not:
 `use_pos=True` gains 0.30 points there and loses 0.41 on held-out text;
-`r1_max_len=6` gains 0.78 and loses 0.61.
+`r1_max_len=6` gains 0.77 and loses 0.61.
 
 Normalization has its own config, and the setting worth knowing is that no yeh
 letter is ever rewritten:

@@ -11,7 +11,7 @@ between competing analyses.*
 
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-64%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen.svg)](tests/)
 [![Pashto](https://img.shields.io/badge/language-پښتو-orange.svg)](#)
 
 </div>
@@ -42,7 +42,7 @@ leaves most words untouched and damages many of the ones it does change.
 
 This project takes a different route and stays entirely rule-based:
 
-- **107 suffix rules and 10 prefix rules**, 111 of them located in Tegey &
+- **108 suffix rules and 10 prefix rules**, 112 of them located in Tegey &
   Robson or Penzl by chapter or section. Each records the grammar it came
   from, whether it is inflectional or derivational, a minimum surviving stem
   length, the part of speech it signals, its productivity, a confidence level,
@@ -288,10 +288,10 @@ default row is 80.97%.
 | `use_pos` | `False` | part-of-speech filtering | 16 | 81.27% |
 | `author_rules_before_dictionary` | `False` | run the length rules first | 11 | 80.60% |
 | `prefix_needs_attested_stem` | `True` | a prefix strip must leave a known word | 9 | 80.71% |
-| `uniform_min_stem` | `3` | shortest stem the `‑توب` group may leave (`2`) | 7 | 81.01% |
-| `use_compound` | `False` | compound decomposition | 6 | 80.97% |
-| `keep_negation_prefixes` | `True` | `ناقانونه → ناقانون`; `False` gives `ناقان` | 3 | 81.16% |
-| `use_prefixes` | `True` | strip prefixes | 2 | 81.16% |
+| `uniform_min_stem` | `3` | shortest stem the `‑توب` group may leave (`2`) | 6 | 80.82% |
+| `use_compound` | `False` | compound decomposition | 6 | 80.75% |
+| `keep_negation_prefixes` | `True` | `ناقانونه → ناقانون`; `False` gives `ناقان` | 3 | 80.93% |
+| `use_prefixes` | `True` | strip prefixes | 2 | 80.93% |
 | `r1_tail` | `"یيېۍئه"` | which final letters R1 removes | none | none |
 
 `min_base_freq` is the one worth understanding. A word the corpus holds once or
@@ -302,7 +302,7 @@ frequent words such as `خلک` and `مور` are still safe.
 
 Two of these look like free accuracy on the development set and are not.
 `use_pos=True` gains 0.30 points on development and **loses 0.41 on held-out
-text**; raising `r1_max_len` from 5 to 6 gains 0.78 and loses 0.61. That is why
+text**; raising `r1_max_len` from 5 to 6 gains 0.77 and loses 0.61. That is why
 the defaults are where they are, and it is the reason the held-out set exists.
 
 Two further fields change nothing in the table above because neither applies
@@ -396,7 +396,7 @@ marking a stemmer wrong there penalises it for not being a lemmatizer. That is
 195 of 2,912 development types and 1 of 500 held-out types, reported
 separately rather than hidden.
 
-**87% in the prior work is not comparable with 71% here.** The difference is
+**87% in the prior work is not comparable with 72.55% here.** The difference is
 the protocol, not the algorithm. Aslamzai & Saad show system output to native
 speakers and ask whether it is acceptable; we fix the reference before seeing
 any output and require an exact match. Scored their way, a stemmer that
@@ -414,8 +414,8 @@ answers a different question.
 
 Per-rule precision is published too, in the paper's Table XI, how often each
 rule fires in a selected analysis and how often that analysis is right. Building
-it retired two rules (`لو`, `لې`) that fired 26 times between them and were
-never correct, worth +0.85 on the development set.
+it retired two rules (`لو`, `لې`) that fired 31 times between them and were
+never correct, worth +1.07 on the development set.
 
 ### What each component contributes
 
@@ -442,7 +442,7 @@ resolved in favour of whatever scored best:
   `غیر‑` are negation prefixes the annotation policy keeps, since `ناقانونه`
   is not an instance of `قانون` but its opposite, and `سر‑` is a free noun as
   often as it is a prefix.
-- **The corpus lexicon** is worth 0.18 points on development data and −0.40 on
+- **The corpus lexicon** is worth 0.70 points on development data and 0.00 on
   held-out. Its contribution is marginal now that the uniform-strip and length
   rules decide most cases before the scorer is consulted, so this system should
   **not** be described as lexicon-driven.
@@ -461,10 +461,10 @@ one sample.
 |---|---:|---:|
 | Nominal inflection | 1,116 | 88.8% |
 | Verbal inflection | 41 | 95.1% |
-| Derivation: nouns | 79 | 83.5% |
+| Derivation: nouns | 79 | 78.5% |
 | Derivation: adjectives | 26 | 84.6% |
 | **No affix, word left whole** | **1,347** | **78.4%** |
-| **Nothing in the inventory** | **108** | **29.6%** |
+| **Nothing in the inventory** | **108** | **27.8%** |
 
 Each type is filed under the group of the rule that explains the reference's
 removal, using the same grouping as the inventory table above. Accuracy is high
@@ -551,7 +551,7 @@ Run the tests with:
 for f in tests/test_*.py; do python "$f"; done
 ```
 
-64 tests across six files: the stemmer end to end, the normalizer's treatment
+76 tests across six files: the stemmer end to end, the normalizer's treatment
 of the yeh letters, the irregular-verb dictionary, Paice's metrics, and the
 command line including both file modes.
 
@@ -645,7 +645,7 @@ evaluation set could not have revealed.
 pashto_stemmer/     the library
   stemmer.py          the pipeline and its configuration
   rules.py            the AffixRule type and candidate generation
-  suffixes.py         107 suffix rules
+  suffixes.py         108 suffix rules
   prefixes.py          10 prefix rules
   normalizer.py       encoding repair; never merges the yeh letters
   validation.py       candidate scoring and selection
@@ -665,7 +665,7 @@ examples/
   quickstart.py       a sixty-second tour of the library
   stem_csv.py         stemming a word list end to end
 paper/              the paper: LaTeX source, Word, PDF, and its generators
-tests/              64 tests
+tests/              76 tests
 ```
 
 ## Data
@@ -697,16 +697,16 @@ inventory was missing. The procedure is cheap and we recommend it.
 
 - **Native words, not loanwords, are the harder half.** We assumed borrowings
   dominated the error and measured otherwise: on the types the reference leaves
-  whole we are wrong on 28.3% of certainly-native words against 17.8% of the
+  whole we are wrong on 28.3% of certainly-native words against 18.8% of the
   rest. `خواړه`, `وړاندې`, `داسې`, `پاتې` and `یوازې` are ordinary Pashto words
   the length rules cut.
 - **The final `ه` is genuinely ambiguous.** `لنډه → لنډ` is right and
   `خواړه → خواړ` is wrong, and nothing in the surface form separates them. The
-  rule fires 131 times on the development set and is right 86 times; removing
-  it costs 1.62 points. No reformulation conditioned on the surface form can
+  rule fires 227 times on the development set and is right 161 times; removing
+  it costs 1.44 points. No reformulation conditioned on the surface form can
   help, only a lexical resource can.
-- **Three rules sit below 60% precision and are kept**: `ان` (46.4%) and the
-  two three-letter length rules (53.8%, 56.2%). Gating `ان` costs 0.40 points on
+- **Four rules sit below 60% precision and are kept**: `ان` (41.7%), the
+  final trim (54.3%) and the two three-letter length rules (53.8%, 56.2%). Gating `ان` costs 0.40 points on
   held-out text, so the low precision reflects competition with longer analyses
   rather than a broken rule.
 - **Compounds are kept whole.** That is a policy, not a solution. A splitter
