@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its datasets, please cite it as below."
+title: "Pashto Stemmer: A Grammar-Driven Rule-Based Stemmer for Pashto"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: "Ibrahim Khail"
+    given-names: "Khairullah"
+    affiliation: "Institute of Management Sciences, Peshawar, Pakistan"
+repository-code: "https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer"
+keywords:
+  - Pashto
+  - stemming
+  - morphological analysis
+  - rule-based methods
+  - low-resource languages
+  - information retrieval
+abstract: >-
+  A rule-based Pashto stemmer built from an affix inventory of 118 rules drawn
+  from published grammars, released with two annotated evaluation sets and the
+  scripts that reproduce every figure in the accompanying paper. No machine
+  learning is used.
