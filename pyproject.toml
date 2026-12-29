@@ -12,7 +12,7 @@ description = "A grammar-driven rule-based stemmer for the Pashto language (no M
 readme = "README-pypi.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [{ name = "Khairullah Ibrahim Khail", email = "ibrahimkhil976@gmail.com" }]
+authors = [{ name = "Khairullah Ibrahim Khail", email = "ibrahimkhil975@gmail.com" }]
 keywords = [
     "pashto", "stemming", "stemmer", "nlp", "morphology",
     "low-resource", "information-retrieval", "rule-based", "dictionary",
