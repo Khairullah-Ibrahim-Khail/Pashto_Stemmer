@@ -138,3 +138,6 @@ paper/
 resources/
 data/
 *.png
+
+# Stray downloads and screenshots in the project root
+/*.pdf

@@ -265,6 +265,7 @@ archived with release v0.1.0: <https://doi.org/10.5281/zenodo.25643189>.
 
 ## Links
 
+- [The paper (preprint)](https://doi.org/10.5281/zenodo.25734824)
 - [Repository](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer)
 - [Data, evaluation scripts and the paper (v0.1.0 archive)](https://doi.org/10.5281/zenodo.25643189)
 - [Contributing](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/blob/main/CONTRIBUTING.md)
@@ -272,12 +273,31 @@ archived with release v0.1.0: <https://doi.org/10.5281/zenodo.25643189>.
 
 ## Citing
 
+The paper (preprint, not yet peer reviewed):
+
 ```bibtex
-@mastersthesis{pashto-stemmer,
-  title  = {A Grammar-Driven Rule-Based Stemmer for Pashto},
-  author = {Khairullah Ibrahim Khail},
-  school = {Institute of Management Sciences, Peshawar},
-  year   = {2026}
+@misc{ibrahimkhail2026stemmer,
+  title     = {A Grammar-Driven Rule-Based Stemmer for Pashto},
+  author    = {Ibrahim Khail, Khairullah},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.25734824},
+  url       = {https://doi.org/10.5281/zenodo.25734824}
+}
+```
+
+The software:
+
+```bibtex
+@software{ibrahimkhail2026stemmer_software,
+  title     = {Pashto Stemmer: A Grammar-Driven Rule-Based Stemmer for Pashto},
+  author    = {Ibrahim Khail, Khairullah},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25643189},
+  url       = {https://doi.org/10.5281/zenodo.25643189}
 }
 ```
 

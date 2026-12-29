@@ -13,6 +13,7 @@ between competing analyses.*
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen.svg)](tests/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643188.svg)](https://doi.org/10.5281/zenodo.25643188)
+[![Paper](https://img.shields.io/badge/paper-preprint-blue.svg)](https://doi.org/10.5281/zenodo.25734824)
 [![Pashto](https://img.shields.io/badge/language-پښتو-orange.svg)](#)
 
 </div>
@@ -632,6 +633,9 @@ tests/              76 tests, run automatically on every push and pull request
 
 ## Data and paper
 
+The paper is available as a preprint:
+<https://doi.org/10.5281/zenodo.25734824>.
+
 This repository holds the stemmer only. The annotated evaluation sets, the
 scripts that reproduce every table, the retrieval evaluation and the paper are
 archived with release v0.1.0: <https://doi.org/10.5281/zenodo.25643189>.
@@ -677,12 +681,31 @@ archived with release v0.1.0: <https://doi.org/10.5281/zenodo.25643189>.
 
 ## Citing
 
+The paper (preprint, not yet peer reviewed):
+
 ```bibtex
-@mastersthesis{pashto-stemmer,
-  title  = {A Grammar-Driven Rule-Based Stemmer for Pashto},
-  author = {Khairullah Ibrahim Khail},
-  school = {Institute of Management Sciences, Peshawar},
-  year   = {2026}
+@misc{ibrahimkhail2026stemmer,
+  title     = {A Grammar-Driven Rule-Based Stemmer for Pashto},
+  author    = {Ibrahim Khail, Khairullah},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.25734824},
+  url       = {https://doi.org/10.5281/zenodo.25734824}
+}
+```
+
+The software:
+
+```bibtex
+@software{ibrahimkhail2026stemmer_software,
+  title     = {Pashto Stemmer: A Grammar-Driven Rule-Based Stemmer for Pashto},
+  author    = {Ibrahim Khail, Khairullah},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25643189},
+  url       = {https://doi.org/10.5281/zenodo.25643189}
 }
 ```
 
