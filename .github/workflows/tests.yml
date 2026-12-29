@@ -11,12 +11,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.13"]
+        # "3.x" is always the newest stable Python, so a new release is
+        # tested automatically without editing this file.
+        python: ["3.10", "3.11", "3.12", "3.13", "3.x"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+          check-latest: true
       - run: pip install -e .[excel]
       - name: tests
         run: |
