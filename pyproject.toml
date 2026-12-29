@@ -48,7 +48,7 @@ pashto-stem = "pashto_stemmer.cli:main"
 packages = ["pashto_stemmer"]
 
 [tool.setuptools.package-data]
-pashto_stemmer = ["data/*.txt"]
+pashto_stemmer = ["data/*.txt", "data/*.tsv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -127,3 +127,14 @@ ir/REMAINING_QUERIES.md
 
 # Archives: build output and folder zips are not sources
 *.zip
+
+# Research work, kept in the private repository only. The public repository
+# holds the stemmer package, its tests and its examples.
+dataset/
+docs/
+experiments/
+ir/
+paper/
+resources/
+data/
+*.png

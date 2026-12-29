@@ -26,12 +26,11 @@ between competing analyses.*
 [Stemming a dataset](#stemming-a-dataset) ·
 [Options](#options) ·
 [Results](#results) ·
-[Reproducing the paper](#reproducing-the-paper) ·
 [Stemming or lemmatization](#stemming-or-lemmatization) ·
 [How it works](#how-it-works) ·
 [The five yeh letters](#the-five-yeh-letters) ·
 [Repository layout](#repository-layout) ·
-[Data](#data) ·
+[Data and paper](#data-and-paper) ·
 [Limitations](#limitations)
 
 ## Why this exists
@@ -370,8 +369,7 @@ They also follow a different annotation policy, agreeing with our reference on
 quarter are places where our reference gives a lemma no truncation reaches,
 roughly half cut deeper than we do, a quarter cut less, and only two in 154 are
 about the spelling of a ye. They test generalisation, not correctness under our
-policy. See
-[dataset/external/README.md](dataset/external/README.md).
+policy.
 
 ### How to read these numbers
 
@@ -388,7 +386,7 @@ and adjudicated by the author. Two of the three passes are released, so the
 agreement between them is recomputable, not asserted: they chose the same stem
 on **96.88%** of the 2,725 types both annotated (Cohen's κ **0.969**), and
 agreed on **98.24%** of the binary judgement of whether a word carries an affix
-at all (κ **0.965**). Run `python experiments/agreement.py` to reproduce it.
+at all (κ **0.965**).
 
 **Both sets exclude the rows a truncating stemmer cannot reach.** Where the
 reference is an Arabic broken plural or a suppletive form, `اثارو → اثر`,
@@ -471,8 +469,7 @@ Each type is filed under the group of the rule that explains the reference's
 removal, using the same grouping as the inventory table above. Accuracy is high
 wherever the reference removes an affix the inventory holds. The damage is in
 the last two rows: 291 words stripped that should have been left alone, and 108
-types the inventory cannot explain at all. Regenerate the table with
-`python experiments/error_analysis.py`.
+types the inventory cannot explain at all.
 
 The selection score is published in full, the formula and all six weights are
 in the paper's Table V, and in `pashto_stemmer/validation.py`. They were set by
@@ -518,35 +515,7 @@ The superficially identical `‑ستان` was tested the same way and left in pl
 because gating it measured slightly worse. The inventory records the
 measurement in both cases rather than the generalisation.
 
-Everything is in [ir/](ir/): `python ir/verify_integrity.py` runs 12 checks on
-the collection, `ir/significance.py` reproduces the table, and
-`ir/test_gating.py` reproduces the two gating decisions.
-
-## Reproducing the paper
-
-```bash
-python experiments/reproduce_paper.py     # every results table in the paper
-python experiments/evaluate_external.py   # the two external word lists
-python experiments/agreement.py           # inter-annotator agreement and kappa
-python experiments/audit_annotation.py    # removals matching no documented affix
-python experiments/compare_stemmers.py    # the development-set comparison
-python experiments/ablation.py            # a broader component sweep
-python experiments/error_analysis.py      # per-rule precision and the error breakdown
-```
-
-`reproduce_paper.py` regenerates the four result tables exactly as printed, and
-prints its own warning if any figure drifts. `audit_annotation.py` checks every
-removal in an annotated set against the affix inventory and writes the
-unresolved rows to `dataset/unsupported_removals_*.csv`; 54 of 313 removals in
-the held-out reference and 108 of 1,370 in the development reference match no
-documented affix, and each is either an annotation error, a gap in the
-inventory, or a verbal prefix the inventory deliberately does not hold.
-Note that `ablation.py` scores **all 2,912 development rows**, including the
-lemma rows a truncating stemmer cannot reach, and toggles a different set of
-switches, so its figures are deliberately not the paper's, and it is kept as a
-wider exploration rather than as the paper's evidence.
-
-Run the tests with:
+## Running the tests
 
 ```bash
 for f in tests/test_*.py; do python "$f"; done
@@ -646,53 +615,26 @@ evaluation set could not have revealed.
 pashto_stemmer/     the library
   stemmer.py          the pipeline and its configuration
   rules.py            the AffixRule type and candidate generation
-  suffixes.py         108 suffix rules
+  suffixes.py         108 suffix rules, each with its source
   prefixes.py          10 prefix rules
   normalizer.py       encoding repair; never merges the yeh letters
   validation.py       candidate scoring and selection
+  irregular_verbs.py  the strong-verb dictionary (off by default)
   baseline.py         Aslamzai & Saad (2015), reimplemented from the paper
   metrics.py          accuracy and Paice's under/over-stemming indices
   cli.py              command line: words, text files, CSV/TSV/Excel
-dataset/            both annotated sets and the correction log
-docs/               the affix inventory, annotation policy, verb dictionary
-experiments/
-  reproduce_paper.py  regenerates every results table in the paper
-  evaluate_external.py  the two independently annotated word lists
-  agreement.py        inter-annotator agreement and Cohen's kappa
-  audit_annotation.py checks annotations against the affix inventory
-  compare_stemmers.py the development-set comparison
-  ablation.py         a wider component sweep (not the paper's table)
+  data/               the corpus lexicon and the Arabic plural list
 examples/
   quickstart.py       a sixty-second tour of the library
   stem_csv.py         stemming a word list end to end
-paper/              the paper: LaTeX source, Word, PDF, and its generators
-tests/              76 tests
+tests/              76 tests, run automatically on every push and pull request
 ```
 
-## Data
+## Data and paper
 
-| File | Contents |
-|---|---|
-| `dataset/pashto_gold_corrected_v2.csv` | development set, 2,912 word types (`word,stem`) |
-| `dataset/test_500_news_corrected.csv` | held-out set, 500 news word types (`no,word,frequency,stem,note`) |
-| `dataset/annotations/` | two of the three independent annotation passes |
-| `dataset/external/` | two independently annotated word lists, 5k and 10k, not ours |
-| `dataset/pashto_gold_changes(1).md` | every hand correction and the reason for it |
-| `dataset/ANNOTATION_GUIDELINES.md` | what counts as a stem |
-
-Both sets were annotated independently by three native speakers, the author, a
-Pashto-medium school principal and a university teacher of Pashto, and
-adjudicated by the author. The two released development-set passes agree at
-96.88% on the exact stem (κ 0.969). The held-out set was annotated with the
-reference field initially empty, so that nothing anchored them to any system's
-output.
-
-Both sets were audited by comparing every removal against the affix inventory.
-A removal matching no documented affix is either an annotation error or
-evidence that the inventory is incomplete, and inspection separates the two.
-That audit caught a bad first pass of the held-out set, in which 47% of
-removals corresponded to no affix at all, and it found six affixes the
-inventory was missing. The procedure is cheap and we recommend it.
+This repository holds the stemmer only. The annotated evaluation sets, the
+scripts that reproduce every table, the retrieval evaluation and the paper are
+archived with release v0.1.0: <https://doi.org/10.5281/zenodo.25643189>.
 
 ## Limitations
 
@@ -726,34 +668,12 @@ inventory was missing. The procedure is cheap and we recommend it.
   coefficient is computed for it.
 - **15 of the 38 irregular verbs rest on the author's own judgement** as a
   native speaker rather than on a published paradigm, and each verb's source
-  is recorded in [docs/03_irregular_verbs.md](docs/03_irregular_verbs.md) and
-  in `paper/verbs_sources.tsv`. The affix
+  is recorded in the v0.1.0 archive. The affix
   citations are not in this category: 112 of 118 rules cite Tegey & Robson by
   chapter or Penzl by section and have been checked against the text, and the
   remaining six are entries the engine never applies, so no grammar is being
-  appealed to for them. Every rule carries its source in the `source` column
-  of `paper/inventory_rows.tsv` and in Appendix A.
-
-## Documentation
-
-| File | Contents |
-|---|---|
-| [paper/main.tex](paper/main.tex) | the paper, LaTeX source, build with XeLaTeX or LuaLaTeX |
-| [paper/Pashto_Stemmer_Paper.pdf](paper/Pashto_Stemmer_Paper.pdf) | the paper, built |
-| [docs/01_affix_inventory.md](docs/01_affix_inventory.md) | the linguistic background: how the affixes were surveyed, with productivity and notes. Not the authoritative list, see `paper/inventory_rows.tsv`, which is generated from the rules themselves |
-| [paper/inventory_rows.tsv](paper/inventory_rows.tsv) | all 118 rules as the engine holds them, with each one's source |
-| [docs/02_annotation_policy.md](docs/02_annotation_policy.md) | what counts as a stem, and why |
-| [docs/03_irregular_verbs.md](docs/03_irregular_verbs.md) | how the verbs were surveyed. Not the dictionary, twelve verbs here are not implemented; see `paper/verbs_sources.tsv` |
-| [paper/verbs_sources.tsv](paper/verbs_sources.tsv) | the 38 verbs the dictionary holds plus the 12 identified but not implemented, each with its source |
-| [docs/Aslamzai_Saad_2015_Rules.pdf](docs/Aslamzai_Saad_2015_Rules.pdf) | the baseline's nine rules, transcribed from the paper |
-| [ir/](ir/) | the retrieval evaluation: the search engine, the judging tool, the queries, the 1,891 relevance judgements and the frozen result. The 44,814-document collection itself is not tracked; `ir/data_loader.py` rebuilds it |
-| [ir/docs/IR_FINDINGS.md](ir/docs/IR_FINDINGS.md) | the full record of the retrieval experiment: results, every bug found, every decision and all the limitations |
-
-Both appendices are generated rather than written, so the documentation cannot
-drift from the implementation: `paper/make_inventory_tables.py` emits the affix
-tables straight from the rule objects, and `paper/make_verb_appendix.py` emits
-the verb appendix from the dictionary, refusing to print a verb the code does
-not hold.
+  appealed to for them. Every rule carries its source in its `note`
+  in `suffixes.py` and `prefixes.py`, and in Appendix A of the paper.
 
 ## Citing
 
@@ -769,9 +689,8 @@ not hold.
 ## Contributing
 
 The useful contributions are an affix with a source, or a word the stemmer
-gets wrong, see [CONTRIBUTING.md](CONTRIBUTING.md). Every pull request runs
-the tests and posts the effect on the published accuracy, so a rule change is
-judged on what it does rather than on argument.
+gets wrong, see [CONTRIBUTING.md](CONTRIBUTING.md). Every push and pull
+request runs the tests automatically.
 
 ## License
 

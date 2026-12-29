@@ -243,8 +243,8 @@ improved). One suffix is recorded in
 the inventory and never applied because of that test: stripping the
 place-forming `‑تون` merges `روغتون` *hospital* with `روغتیا` *health*.
 
-Every figure is reproducible from the repository,
-`python experiments/reproduce_paper.py`.
+The evaluation data, the scripts that reproduce every figure and the paper are
+archived with release v0.1.0: <https://doi.org/10.5281/zenodo.25643189>.
 
 ## Limitations
 
@@ -265,9 +265,8 @@ Every figure is reproducible from the repository,
 
 ## Links
 
-- [Repository, data and the paper](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer)
-- [How the affixes were surveyed](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/blob/main/docs/01_affix_inventory.md)
-- [What counts as a stem, and why](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/blob/main/docs/02_annotation_policy.md)
+- [Repository](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer)
+- [Data, evaluation scripts and the paper (v0.1.0 archive)](https://doi.org/10.5281/zenodo.25643189)
 - [Contributing](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/blob/main/CONTRIBUTING.md)
 - [Issues](https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/issues)
 
