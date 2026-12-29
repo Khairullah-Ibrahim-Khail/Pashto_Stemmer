@@ -9,7 +9,7 @@ grammars, each carrying its source, its productivity, and an explicit decision
 about whether it may be applied at all, and a scoring step that chooses
 between competing analyses.*
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen.svg)](tests/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643188.svg)](https://doi.org/10.5281/zenodo.25643188)
