@@ -34,7 +34,7 @@ A few words worth seeing, because they show where the line is drawn:
 
 ```python
 st.stem("افغانستان")   # 'افغان'    ‑ستان is an affix like any other
-st.stem("پوهنتون")     # 'پوهن'     a stem need not be a word
+st.stem("پوهنتون")     # 'پوهنتون'   the place suffix ‑تون is kept
 st.stem("امریکایی")    # 'امریکا'
 st.stem("لوبغاړی")     # 'لوبغاړ'   agent ‑غاړی, stopping before the bare root
 st.stem("لاسلیک")      # 'لاسلیک'   a lexicalized compound, kept whole
@@ -169,7 +169,7 @@ and the API give the same answer for the same word.
 ## Stemming or lemmatization
 
 **Stemming removes characters.** The output is a class label, not a word,
-`پوهنتون → پوهن`, as Porter gives *relat* for *relational*. That is correct
+`لوبغاړی → لوبغاړ`, as Porter gives *relat* for *relational*. That is correct
 behaviour, not a defect.
 
 **Lemmatization substitutes one word for another.** `شو → کېدل` cannot be

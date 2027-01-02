@@ -16,8 +16,10 @@ Quick start
 'کور'
 >>> st.stem("افغانستان")     # ‑ستان is an affix like any other
 'افغان'
->>> st.stem("پوهنتون")       # the stem need not be a word
-'پوهن'
+>>> st.stem("لوبغاړی")       # the stem need not be a word
+'لوبغاړ'
+>>> st.stem("پوهنتون")       # the place suffix ‑تون is kept
+'پوهنتون'
 >>> [r.stem for r in st.stem_text("د کورونو خبرونه")]
 ['د', 'کور', 'خبر']
 
@@ -43,6 +45,6 @@ __all__ = [
     "AslamzaiBaseline",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __author__ = "Khairullah Ibrahim Khail"
 __license__ = "MIT"

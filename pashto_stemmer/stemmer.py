@@ -408,7 +408,7 @@ class PashtoStemmer:
 
             # The "uniform strip" affixes from the gold correction log. These
             # are applied before the scorer is consulted, and stripping stops
-            # there: روغتیا→روغ, پوهنتون→پوهن, چټکوالی→چټک.
+            # there: روغتیا→روغ, چټکوالی→چټک. (‑تون is gated in suffixes.py.)
             # Regular derivative verbs rebuilt to their infinitive. These are
             # formed by rule, so they are not in the verb dictionary, but the
             # gold still wants the infinitive for them.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pashto-stemmer"
-version = "0.1.1"
+version = "0.1.2"
 description = "A grammar-driven rule-based stemmer for the Pashto language (no ML)."
 # The repository README is 728 lines and full of relative links, which PyPI
 # resolves against pypi.org rather than the repo. README-pypi.md is the

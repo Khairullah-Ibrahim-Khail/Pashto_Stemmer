@@ -85,7 +85,7 @@ A few words worth seeing, because they show where the line is drawn:
 
 ```python
 st.stem("افغانستان")   # 'افغان'    ‑ستان is an affix like any other
-st.stem("پوهنتون")     # 'پوهن'     a stem need not be a word
+st.stem("پوهنتون")     # 'پوهنتون'   the place suffix ‑تون is kept
 st.stem("روغتیا")      # 'روغ'
 st.stem("لوبغاړی")     # 'لوبغاړ'   agent ‑غاړی, stopping before the bare root
 st.stem("کورس")        # 'کورس'     a loanword, left alone
@@ -118,7 +118,7 @@ pashto-stem --csv examples/sample_words.csv --column word --out stemmed.csv
 ```
 word,frequency,word_stemmed
 کورونه,1420,کور
-پوهنتون,960,پوهن
+پوهنتون,960,پوهنتون
 کورس,388,کورس
 ```
 
