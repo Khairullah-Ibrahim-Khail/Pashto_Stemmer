@@ -43,6 +43,6 @@ __all__ = [
     "AslamzaiBaseline",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __author__ = "Khairullah Ibrahim Khail"
 __license__ = "MIT"

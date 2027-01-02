@@ -13,6 +13,9 @@ pip install pashto-stemmer
 pip install "pashto-stemmer[excel]"   # add .xlsx support
 ```
 
+The stemmer is also installed by [Pashto Toolkit](https://pypi.org/project/pashto-toolkit/),
+which brings the Pashto language tools together: `pip install pashto-toolkit`.
+
 ## One function
 
 Give it a word, a sentence or a list, you get back the same shape.

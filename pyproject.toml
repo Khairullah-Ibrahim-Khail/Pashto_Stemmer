@@ -1,17 +1,18 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pashto-stemmer"
-version = "0.1.0"
+version = "0.1.1"
 description = "A grammar-driven rule-based stemmer for the Pashto language (no ML)."
 # The repository README is 728 lines and full of relative links, which PyPI
 # resolves against pypi.org rather than the repo. README-pypi.md is the
 # package page: the API, the flags and the options, with absolute links.
 readme = "README-pypi.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Khairullah Ibrahim Khail", email = "ibrahimkhil975@gmail.com" }]
 keywords = [
     "pashto", "stemming", "stemmer", "nlp", "morphology",
@@ -20,8 +21,6 @@ keywords = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
-    "Natural Language :: Pashto",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
@@ -29,7 +28,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
     "Topic :: Text Processing :: Linguistic",
 ]
 dependencies = []
@@ -43,6 +42,7 @@ dev = ["pytest>=7.0"]
 Homepage = "https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer"
 Repository = "https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer"
 Issues = "https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/issues"
+"Pashto Toolkit" = "https://github.com/Khairullah-Ibrahim-Khail/pashto-toolkit"
 
 [project.scripts]
 pashto-stem = "pashto_stemmer.cli:main"
