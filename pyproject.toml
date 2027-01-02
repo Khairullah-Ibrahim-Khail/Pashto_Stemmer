@@ -48,10 +48,10 @@ Issues = "https://github.com/Khairullah-Ibrahim-Khail/Pashto_Stemmer/issues"
 pashto-stem = "pashto_stemmer.cli:main"
 
 [tool.setuptools]
-packages = ["pashto_stemmer"]
+packages = ["pashto_stemmer", "pashto_stemmer.data"]
 
 [tool.setuptools.package-data]
-pashto_stemmer = ["data/*.txt", "data/*.tsv"]
+"pashto_stemmer.data" = ["*.txt", "*.tsv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
